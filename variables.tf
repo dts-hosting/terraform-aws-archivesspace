@@ -112,7 +112,7 @@ variable "instances" {
 }
 
 variable "java_opts" {
-  default = "-XX:+PerfDisableSharedMem -Xss512k -Dfile.encoding=UTF-8 -Djava.awt.headless=true -Djavax.accessibility.assistive_technologies='' -server"
+  default = "-XX:+PerfDisableSharedMem -Xss512k -Dfile.encoding=UTF-8 -Djava.awt.headless=true -Djavax.accessibility.assistive_technologies='' -server -Djruby.rack.response.swallow_client_abort=false"
 }
 
 variable "memory" {
