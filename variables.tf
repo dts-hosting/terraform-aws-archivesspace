@@ -176,6 +176,16 @@ variable "public_prefix" {
   }
 }
 
+variable "public_prefix_legacy" {
+  default     = ""
+  description = "Former public interface path prefix to 302 redirect to public_prefix (e.g. \"/archives/\"), empty to disable"
+
+  validation {
+    condition     = var.public_prefix_legacy == "" || (var.public_prefix_legacy != "/" && startswith(var.public_prefix_legacy, "/") && endswith(var.public_prefix_legacy, "/"))
+    error_message = "Legacy prefix must be empty, or start and end with a slash (/) and not be \"/\""
+  }
+}
+
 variable "requires_compatibilities" {
   default = ["FARGATE"]
 }
