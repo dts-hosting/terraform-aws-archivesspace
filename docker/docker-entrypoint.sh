@@ -13,15 +13,12 @@ fi
 export REDIRECT_BLOCK
 export ROOT_REDIRECT_BLOCK
 
-# A site that dropped its public prefix keeps old links alive: /old, /old/ and /old/<path>?<args> 302 to the current prefix (302, not 301, so a rollback is not stuck in browser caches).
-# The path may not start with / or \ (browsers read "/\host" as "//host", an open redirect). Skipped when the current prefix starts with the legacy one, which would loop.
-PUBLIC_PREFIX_LEGACY="${PUBLIC_PREFIX_LEGACY:-}"
-LEGACY_REDIRECT_BLOCK=""
-if [ "$PUBLIC_ENABLED" = "true" ] && [ -n "$PUBLIC_PREFIX_LEGACY" ]; then
-  case "$PUBLIC_PREFIX" in
-    "$PUBLIC_PREFIX_LEGACY"*) ;;
-    *) LEGACY_REDIRECT_BLOCK="rewrite ^${PUBLIC_PREFIX_LEGACY%/}(?:/([^/\\x5c].*)?)?\$ ${PUBLIC_PREFIX}\$1 redirect;" ;;
-  esac
+# Sites that moved their PUI from /archives/ or /public/ to / keep old links alive: /archives, /archives/ and /archives/<path>?<args> 302 to /<path>?<args> (302, not 301, so a rollback is not stuck in browser caches).
+# Only when the PUI is enabled at /, so sites still at /public/ are not changed. The path may not start with / or \ (browsers read "/\host" as "//host", an open redirect).
+if [ "$PUBLIC_ENABLED" = "true" ] && [ "$PUBLIC_PREFIX" = "/" ]; then
+  LEGACY_REDIRECT_BLOCK="rewrite ^/(?:archives|public)(?:/([^/\\x5c].*)?)?\$ /\$1 redirect;"
+else
+  LEGACY_REDIRECT_BLOCK=""
 fi
 export LEGACY_REDIRECT_BLOCK
 

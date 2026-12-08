@@ -64,12 +64,6 @@
         "name": "PUBLIC_PREFIX",
         "value": "${public_prefix}"
       },
-      %{ if public_prefix_legacy != "" }
-      {
-        "name": "PUBLIC_PREFIX_LEGACY",
-        "value": "${public_prefix_legacy}"
-      },
-      %{ endif ~}
       {
         "name": "PUI_IPS_ALLOWED",
         "value": "${pui_ips_allowed}"
