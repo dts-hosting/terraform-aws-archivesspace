@@ -127,10 +127,6 @@
       },
       %{ endfor ~}
       {
-        "name": "APPCONFIG_FRONTEND_COOKIE_SECRET",
-        "value": "${secret_key}"
-      },
-      {
         "name": "APPCONFIG_FRONTEND_PROXY_URL",
         "value": "${staff_url}"
       },
@@ -151,32 +147,12 @@
         "value": "${public_url}"
       },
       {
-        "name": "APPCONFIG_PUBLIC_COOKIE_SECRET",
-        "value": "${secret_key}"
-      },
-      {
-        "name": "APPCONFIG_PUBLIC_USER_SECRET",
-        "value": "${secret_key}"
-      },
-      {
         "name": "APPCONFIG_PUI_INDEXER_ENABLED",
         "value": "${pui_indexer_enabled}"
       },
       {
-        "name": "APPCONFIG_REQUEST_USER_SECRET",
-        "value": "${secret_key}"
-      },
-      {
-        "name": "APPCONFIG_SEARCH_USER_SECRET",
-        "value": "${secret_key}"
-      },
-      {
         "name": "APPCONFIG_SOLR_URL",
         "value": "${solr_url}"
-      },
-      {
-        "name": "APPCONFIG_STAFF_USER_SECRET",
-        "value": "${secret_key}"
       },
       {
         "name": "ASPACE_DB_MIGRATE",

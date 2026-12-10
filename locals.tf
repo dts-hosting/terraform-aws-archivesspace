@@ -96,7 +96,6 @@ locals {
     pui_ips_allowed     = local.public_ips_allowed
     real_ip_cidr        = local.real_ip_cidr
     region              = data.aws_region.current.name
-    secret_key          = random_password.secret_key.result
     solr_url            = local.solr_url
     staff_hostname      = local.staff_hostname
     staff_prefix        = local.staff_prefix
