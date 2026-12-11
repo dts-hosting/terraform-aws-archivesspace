@@ -19,7 +19,6 @@ locals {
   placement_strategies     = var.placement_strategies
   port                     = var.port
   requires_compatibilities = var.requires_compatibilities
-  secret_key_base          = random_bytes.secret_key_base.hex
   security_group_id        = var.security_group_id
   site                     = var.site
   solr_url                 = var.solr_url
