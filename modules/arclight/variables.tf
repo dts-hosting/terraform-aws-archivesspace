@@ -1,7 +1,16 @@
 data "aws_region" "current" {}
 
-resource "random_bytes" "secret_key_base" {
-  length = 24 # 24 bytes because BASE64 encoding makes this 32 bytes
+# Ephemeral: generated each run, never stored in state. Only written to SSM when
+# secrets_version changes (see aws_ssm_parameter.secret_key_base).
+ephemeral "random_password" "secret_key_base" {
+  length  = 128
+  special = false
+}
+
+variable "secrets_version" {
+  description = "Increment to rotate the generated secrets (writes new SSM values and redeploys)"
+  type        = number
+  default     = 1
 }
 
 variable "arclight_url" {
