@@ -15,3 +15,22 @@ cpu_architecture = "ARM64"
 ```
 
 Valid values are `X86_64` and `ARM64`.
+
+## Secrets
+
+Terraform only passes the ARN of the `<name>-secret-key-base` SSM parameter to
+the ECS task. It doesn't create, read or store the value, so the parameter must
+exist before a site is deployed.
+
+To create or rotate it:
+
+```bash
+aws ssm put-parameter --overwrite --type SecureString \
+  --name <name>-secret-key-base --value "$(openssl rand -hex 64)"
+```
+
+Tasks read secrets when they start, so redeploy after a rotation:
+
+```bash
+aws ecs update-service --force-new-deployment --cluster <cluster> --service <name>
+```

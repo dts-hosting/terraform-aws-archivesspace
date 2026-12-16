@@ -1,17 +1,6 @@
+data "aws_caller_identity" "current" {}
+data "aws_partition" "current" {}
 data "aws_region" "current" {}
-
-# Ephemeral: generated each run, never stored in state. Only written to SSM when
-# secrets_version changes (see aws_ssm_parameter.secret_key_base).
-ephemeral "random_password" "secret_key_base" {
-  length  = 128
-  special = false
-}
-
-variable "secrets_version" {
-  description = "Increment to rotate the generated secrets (writes new SSM values and redeploys)"
-  type        = number
-  default     = 1
-}
 
 variable "arclight_url" {
   description = "Arclight URL"

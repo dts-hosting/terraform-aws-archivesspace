@@ -22,6 +22,7 @@ locals {
   security_group_id        = var.security_group_id
   site                     = var.site
   solr_url                 = var.solr_url
+  ssm_arn_prefix           = "arn:${data.aws_partition.current.partition}:ssm:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:parameter"
   subnets                  = var.subnets
   swap_size                = 2048
   tags                     = var.tags
@@ -54,7 +55,7 @@ locals {
     rails_log_to_stdout      = local.rails_log_to_stdout
     rails_serve_static_files = local.rails_serve_static_files
     region                   = data.aws_region.current.region
-    secret_key_base          = aws_ssm_parameter.secret_key_base.arn
+    secret_key_base          = "${local.ssm_arn_prefix}/${local.name}-secret-key-base"
     site                     = local.site
     solr_url                 = local.solr_url
     swap_size                = local.swap_size

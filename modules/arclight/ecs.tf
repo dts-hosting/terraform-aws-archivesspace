@@ -29,12 +29,6 @@ resource "aws_ecs_service" "this" {
   task_definition = aws_ecs_task_definition.this.arn
   desired_count   = local.instances
 
-  # Redeploy when the secrets in SSM are rotated (tasks read them at start).
-  force_new_deployment = true
-  triggers = {
-    secrets_version = var.secrets_version
-  }
-
   deployment_maximum_percent         = 100
   deployment_minimum_healthy_percent = 0
 
@@ -71,11 +65,13 @@ resource "aws_ecs_service" "this" {
   tags = local.tags
 }
 
-resource "aws_ssm_parameter" "secret_key_base" {
-  name             = "${local.name}-secret-key-base"
-  type             = "SecureString"
-  value_wo         = ephemeral.random_password.secret_key_base.result
-  value_wo_version = var.secrets_version
+# This param now lives outside Terraform. Forget it without deleting it.
+removed {
+  from = aws_ssm_parameter.secret_key_base
+
+  lifecycle {
+    destroy = false
+  }
 }
 
 resource "aws_cloudwatch_log_group" "this" {
