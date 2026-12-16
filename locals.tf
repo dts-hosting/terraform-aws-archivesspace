@@ -13,12 +13,8 @@ locals {
   db_migrate               = local.instances != 1 ? false : var.db_migrate # it's not safe to run migrations with > 1 instances running
   db_migrate_healthcheck   = var.db_migrate_healthcheck
   db_name                  = var.db_name
-  db_password              = data.aws_ssm_parameter.db_password.value
-  db_password_param        = var.db_password_param
-  db_username              = data.aws_ssm_parameter.db_username.value
-  db_username_param        = var.db_username_param
   db_ssl                   = var.db_use_ssl ? "sslMode=PREFERRED" : "useSSL=false"
-  db_url                   = "jdbc:mysql://${local.db_host}:3306/${local.db_name}?useUnicode=true&characterEncoding=UTF-8&user=${local.db_username}&password=${local.db_password}&${local.db_ssl}&allowPublicKeyRetrieval=true"
+  db_url_base              = "jdbc:mysql://${local.db_host}:3306/${local.db_name}?useUnicode=true&characterEncoding=UTF-8&${local.db_ssl}&allowPublicKeyRetrieval=true"
   efs_id                   = var.efs_id
   hostnames                = toset([local.public_hostname, local.staff_hostname])
   https_listener_arn       = var.https_listener_arn
@@ -69,12 +65,13 @@ locals {
     capacity_provider   = local.capacity_provider
     custom_env_cfg      = local.custom_env_cfg
     custom_secrets_cfg  = local.custom_secrets_cfg
+    db_env_script       = file("${path.module}/task-definition/db-env.sh")
     db_host             = local.db_host
     db_migrate          = local.db_migrate
     db_name             = local.db_name
-    db_password_arn     = data.aws_ssm_parameter.db_password.arn
-    db_url              = aws_ssm_parameter.db-url.arn
-    db_user             = data.aws_ssm_parameter.db_username.value
+    db_password_param   = var.db_password_param
+    db_url_base         = local.db_url_base
+    db_username_param   = var.db_username_param
     indexer_pui_state   = local.indexer_pui_state_volume
     indexer_state       = local.indexer_state_volume
     initialize_plugins  = local.initialize_plugins

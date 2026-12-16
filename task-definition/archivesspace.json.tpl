@@ -7,7 +7,7 @@
     "command" : [
       "/bin/sh",
       "-c",
-      "mysql --user ${db_user} -e \"CREATE DATABASE IF NOT EXISTS ${db_name} default character set utf8mb4;\""
+      "mysql --user=\"$ASPACE_DB_USERNAME\" -e \"CREATE DATABASE IF NOT EXISTS ${db_name} default character set utf8mb4;\""
     ],
     "environment": [
       {
@@ -17,8 +17,12 @@
     ],
     "secrets": [
       {
+        "name" : "ASPACE_DB_USERNAME",
+        "valueFrom" : ${jsonencode(db_username_param)}
+      },
+      {
         "name" : "MYSQL_PWD",
-        "valueFrom" : "${db_password_arn}"
+        "valueFrom" : ${jsonencode(db_password_param)}
       }
     ],
     "logConfiguration": {
@@ -119,6 +123,13 @@
     "image": "${app_img}",
     "networkMode": "${network_mode}",
     "essential": true,
+    "command": ${jsonencode([
+      "/bin/bash",
+      "-c",
+      "printf '%s' \"$1\" > \"$BASH_ENV\" && exec /archivesspace/startup.sh",
+      "archivesspace-startup",
+      db_env_script
+    ])},
     "environment": [
       %{ for name, value in custom_env_cfg }
       {
@@ -155,6 +166,14 @@
         "value": "${solr_url}"
       },
       {
+        "name": "ASPACE_DB_URL_BASE",
+        "value": ${jsonencode(db_url_base)}
+      },
+      {
+        "name": "BASH_ENV",
+        "value": "/tmp/aspace-db-env.sh"
+      },
+      {
         "name": "ASPACE_DB_MIGRATE",
         "value": "${db_migrate}"
       },
@@ -183,8 +202,12 @@
       },
       %{ endfor ~}
       {
-        "name": "APPCONFIG_DB_URL",
-        "valueFrom": "${db_url}"
+        "name": "ASPACE_DB_USERNAME",
+        "valueFrom": ${jsonencode(db_username_param)}
+      },
+      {
+        "name": "ASPACE_DB_PASSWORD",
+        "valueFrom": ${jsonencode(db_password_param)}
       }
     ],
     "mountPoints": [
