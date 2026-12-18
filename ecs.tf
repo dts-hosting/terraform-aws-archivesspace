@@ -116,12 +116,6 @@ resource "aws_efs_access_point" "indexer_state" {
   }
 }
 
-resource "aws_ssm_parameter" "db-url" {
-  name  = "${local.name}-db-url"
-  type  = "SecureString"
-  value = local.db_url
-}
-
 resource "aws_cloudwatch_log_group" "this" {
   name              = "/aws/ecs/${local.name}"
   retention_in_days = 7

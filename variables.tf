@@ -1,13 +1,5 @@
 data "aws_region" "current" {}
 
-data "aws_ssm_parameter" "db_password" {
-  name = var.db_password_param
-}
-
-data "aws_ssm_parameter" "db_username" {
-  name = var.db_username_param
-}
-
 variable "api_ips_allowed" {
   default     = ["0.0.0.0/0"]
   description = "List of IP addresses (CIDR notation) allowed access to the API"
